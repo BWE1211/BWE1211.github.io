@@ -1,66 +1,48 @@
 <!DOCTYPE html>
-<html>
+<html lang="zh-CN">
 <head>
-<meta charset="utf-8">
-<style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BWE1211 - 小游戏导航</title>
+  <style>
     body {
-      font-family: "Segoe UI", Arial, sans-serif;
-      background: #fafafe;
-      color: #222;
       margin: 0;
-      padding: 0;
+      color: #222;
+      background: #fafafe;
+      font-family: "Segoe UI", Arial, sans-serif;
     }
     h1 {
-      background: #3f51b5;
-      color: #fff;
-      padding: 1rem;
       margin: 0;
+      padding: 1rem;
+      color: #fff;
+      background: #3f51b5;
     }
-    .container {
+    main {
       max-width: 700px;
       margin: 2rem auto;
+      padding: 0.5rem 2rem 2rem;
       background: #fff;
-      box-shadow: 0 4px 16px rgba(0,0,0,0.03);
       border-radius: 8px;
-      padding: 2rem;
-	  padding-top: 0.5rem;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);
     }
-    ul {
-      line-height: 2;
-      padding-left: 1.2rem;
+    h2 { color: #3f51b5; }
+    li { margin: 0.8rem 0; }
+    a { color: #3f51b5; }
+    a:hover { color: #e91e63; }
+    @media (max-width: 740px) {
+      main { margin: 1rem; padding: 0.5rem 1rem 1.5rem; }
     }
-    li {
-      margin-bottom: .4rem;
-    }
-    a {
-      color: #3f51b5;
-      text-decoration: none;
-      transition: color .2s;
-    }
-    a:hover {
-      color: #e91e63;
-      text-decoration: underline;
-    }
-    h2 {
-      margin-top: 2rem;
-      color: #3f51b5;
-    }
-    .tip {
-      font-size: .95rem;
-      color: #888;
-      margin-top: 2rem;
-    }
-</style>
-<title>BWE1211 - 小游戏导航</title>
+  </style>
 </head>
 <body>
-<h1>BWE1211的网页</h1>
-<div class="container">
-<h2>当前页面：小游戏导航</h2>
-<h3>公告：网站内容扩充中，联系开发者以上传您的游戏(QQ:2762691006)。</h3>
-<li><a href="MiniGames.html" target="_blank" rel="noopener noreferrer">小游戏收集</a></li>
-<p></p>
-<li><a href="OnlineGames.html" target="_blank" rel="noopener noreferrer">在线游戏导航</a></li>
-</div>
+  <h1>BWE1211的网页</h1>
+  <main>
+    <h2>当前页面：小游戏导航</h2>
+    <p>网站内容持续扩充中，欢迎联系开发者推荐游戏（QQ:2762691006）。</p>
+    <ul>
+      <li><a href="minigames.html">小游戏收集</a>：包含无需联网即可游玩的本地小游戏。</li>
+      <li><a href="onlinegames.html">在线游戏导航</a>：浏览器在线游戏及其它项目。</li>
+    </ul>
+  </main>
 </body>
-<html>
+</html>
