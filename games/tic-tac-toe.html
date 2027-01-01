@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>井字棋 - BWE1211小游戏</title>
+  <style>
+    body { max-width: 420px; margin: 2rem auto; padding: 0 1rem; color: #222; font-family: system-ui, sans-serif; }
+    h1 { color: #3f51b5; }
+    #board { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
+    #board button { aspect-ratio: 1; border: 2px solid #d8dcf4; border-radius: 8px; background: #f5f6ff; color: #3f51b5; font-size: 3rem; font-weight: 700; }
+    #board button:focus-visible, #reset:focus-visible { outline: 3px solid #e91e63; outline-offset: 2px; }
+    #reset { margin: 1rem 0; padding: 0.6rem 1rem; border: 0; border-radius: 6px; color: #fff; background: #3f51b5; font: inherit; cursor: pointer; }
+    #status { min-height: 1.5em; }
+    a { color: #3f51b5; }
+  </style>
+</head>
+<body>
+  <h1>井字棋</h1>
+  <p id="status" role="status" aria-live="polite">轮到 X。</p>
+  <div id="board" role="grid" aria-label="井字棋棋盘"></div>
+  <button id="reset" type="button">重新开始</button>
+  <p><a href="../minigames.html">返回小游戏列表</a></p>
+  <script>
+    const boardElement = document.querySelector("#board");
+    const statusElement = document.querySelector("#status");
+    const winningLines = [
+      [0, 1, 2], [3, 4, 5], [6, 7, 8],
+      [0, 3, 6], [1, 4, 7], [2, 5, 8],
+      [0, 4, 8], [2, 4, 6]
+    ];
+    let cells;
+    let player;
+    let gameOver;
+
+    function hasWinner(mark) {
+      return winningLines.some(line => line.every(index => cells[index] === mark));
+    }
+
+    function render() {
+      boardElement.replaceChildren(...cells.map((mark, index) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.setAttribute("role", "gridcell");
+        button.setAttribute("aria-label", `第 ${index + 1} 格${mark ? `，${mark}` : "，空"}`);
+        button.textContent = mark;
+        button.disabled = Boolean(mark) || gameOver;
+        button.addEventListener("click", () => play(index));
+        return button;
+      }));
+    }
+
+    function play(index) {
+      if (gameOver || cells[index]) return;
+      cells[index] = player;
+      if (hasWinner(player)) {
+        gameOver = true;
+        statusElement.textContent = `${player} 获胜！`;
+      } else if (cells.every(Boolean)) {
+        gameOver = true;
+        statusElement.textContent = "平局！";
+      } else {
+        player = player === "X" ? "O" : "X";
+        statusElement.textContent = `轮到 ${player}。`;
+      }
+      render();
+    }
+
+    function start() {
+      cells = Array(9).fill("");
+      player = "X";
+      gameOver = false;
+      statusElement.textContent = "轮到 X。";
+      render();
+    }
+
+    document.querySelector("#reset").addEventListener("click", start);
+    start();
+  </script>
+</body>
+</html>
